@@ -1,0 +1,236 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>厨房助手 · 智能菜品推荐</title></head><body style="margin:18px;background:#fbfcfb">
+<style>
+#kitchen{--g:#16a34a;--o:#ea8a00;--r:#dc2626;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bg:#ffffff;--soft:#f6f8f7;--brand:#1f6f54;
+  font-family:-apple-system,"Segoe UI","微软雅黑",system-ui,sans-serif;color:var(--ink);max-width:1080px;margin:0 auto;line-height:1.45}
+#kitchen *{box-sizing:border-box}
+.hdr h1{font-size:20px;margin:0 0 2px}
+.hdr .sub{margin:0;color:var(--mut);font-size:13px}
+.hdr .hot{color:var(--g)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+#q{flex:1;min-width:180px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.fc{padding:6px 11px;border:1px solid var(--line);background:#fff;border-radius:20px;font-size:13px;cursor:pointer;color:var(--ink)}
+.fc.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.main{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:8px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--bg)}
+.panel h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tip{font-weight:400;color:var(--mut);font-size:11px}
+.qi{width:100%;padding:6px 9px;border:1px solid var(--line);border-radius:7px;font-size:12px;margin-bottom:8px}
+.wrap{max-height:none}
+details{margin:3px 0}
+summary{cursor:pointer;font-size:12.5px;color:var(--mut);padding:2px 0}
+.ic{padding:4px 9px;border:1px solid var(--line);background:#fff;border-radius:14px;font-size:12px;cursor:pointer;color:var(--ink);margin:2px 0}
+.ic.stp{border-style:dashed}
+.ic.off{text-decoration:line-through;opacity:.4;background:#fafafa}
+.ic.fr.on{background:#fff4e5;border-color:var(--o);color:#9a5a00}
+#pantry{max-height:300px;overflow:auto}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px}
+.dish{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.dish.ready{border-left:4px solid var(--g)}
+.dish.buy{border-left:4px solid var(--o)}
+.dish.lack{border-left:4px solid var(--r);opacity:.92}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dh b{font-size:15px}
+.bd{font-size:11px;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.bd.g{background:#e7f6ec;color:#0f7a37}.bd.o{background:#fdf0dd;color:#9a5a00}.bd.r{background:#fde6e6;color:#b42121}
+.tags{display:flex;gap:4px;flex-wrap:wrap}
+.tg{font-size:10.5px;padding:1px 7px;border-radius:9px;background:#eef2f1;color:#46504c}
+.tg.g{background:#e7f6ec;color:#0f7a37}.tg.b{background:#e8f0fe;color:#1a56c4}.tg.r{background:#fde6e6;color:#b42121}
+.tg.gn{background:#eaf7e1;color:#3d7a18}.tg.o{background:#fdf0dd;color:#9a5a00}.tg.p{background:#f6e9fb;color:#8b39b0}.tg.t{background:#e3f4f4;color:#0e7c84}
+.ln{font-size:12px;display:flex;gap:5px;align-items:baseline;flex-wrap:wrap}
+.lb{color:var(--mut);font-size:11px;flex:0 0 auto;min-width:48px}
+.ln i{font-style:normal;font-size:11.5px;padding:1px 7px;border-radius:8px}
+.ln i.ok{background:#eef7f1;color:#15803d}
+.ln i.no{background:#fdecec;color:#c92a2a}
+.ln i.buy{background:#fff3e0;color:#a25a00}
+.nt{font-size:11.5px;color:var(--mut)}
+.act{margin-top:2px}
+.add{font-size:12px;padding:5px 10px;border:1px solid var(--brand);color:var(--brand);background:#fff;border-radius:8px;cursor:pointer}
+.add.done{background:var(--g);color:#fff;border-color:var(--g)}
+.freego{font-size:11.5px;color:var(--g)}
+.sg{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:5px 0;font-size:12px}
+.sgb{font-size:12px;padding:4px 9px;border:1px solid var(--o);color:#9a5a00;background:#fff8ef;border-radius:8px;cursor:pointer}
+.sgn{color:var(--g);font-weight:600}.sgd{color:var(--mut);font-size:11px}
+.mini{font-size:11px;padding:2px 8px;border:1px solid var(--brand);color:var(--brand);background:#fff;border-radius:7px;cursor:pointer;margin-left:auto}
+.mini.ghost{color:var(--mut);border-color:var(--line);margin-left:4px}
+.si{display:inline-flex;align-items:center;gap:5px;background:#f3f6f5;border-radius:8px;padding:3px 8px;margin:3px 4px 0 0;font-size:12.5px}
+.si b{cursor:pointer;color:var(--r)}
+.empty,.empty2{color:var(--mut);font-size:12.5px;padding:8px 2px}
+.ft{margin:16px 0 4px;color:var(--mut);font-size:11.5px;border-top:1px dashed var(--line);padding-top:8px}
+@media(max-width:820px){.main{grid-template-columns:1fr}.side{position:static}}
+</style>
+
+<div id="kitchen">
+  <header class="hdr">
+    <div>
+      <h1>🍳 厨房助手 · 智能菜品推荐</h1>
+      <p class="sub">基于你的 <b id="nIng">0</b> 种食材库存，从 <b id="nDish">0</b> 道菜里推荐 ·
+        现在能做 <b id="nReady" class="hot">0</b> 道</p>
+    </div>
+  </header>
+
+  <div class="bar">
+    <input id="q" placeholder="🔍 搜索菜名…" />
+    <div class="chips" id="filters">
+      <button class="fc on" data-f="all">全部</button>
+      <button class="fc" data-f="ready">🟢 纯库存能做</button>
+      <button class="fc" data-f="buy">🟠 只差买主料</button>
+      <button class="fc" data-f="lack">🔴 差调料</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <aside class="side">
+      <section class="panel" id="suggestP">
+        <h3>💡 采购建议 <span class="tip">买什么最划算</span></h3>
+        <div id="suggest"></div>
+      </section>
+      <section class="panel" id="shopP" style="display:none">
+        <h3>🧾 购物清单 <button id="copyShop" class="mini">复制</button>
+          <button id="clrShop" class="mini ghost">清空</button></h3>
+        <div id="shop"></div>
+      </section>
+      <section class="panel">
+        <h3>🥬 我现在有的生鲜 <span class="tip">勾选后看“完全能做”</span></h3>
+        <div class="chips wrap" id="freshChips"></div>
+      </section>
+      <section class="panel">
+        <h3>📦 我的材料库 <span class="tip">点击=标记用完/缺货</span></h3>
+        <input id="qi" class="qi" placeholder="筛选食材…" />
+        <div id="pantry"></div>
+      </section>
+    </aside>
+
+    <section class="dishes" id="dishes"></section>
+  </div>
+  <footer class="ft">提示：复合调味“菜谱包”多为一次用完，配上对应生鲜即可开火；纯库存菜随时能做。数据可在 材料库.json / 菜谱库.json 中编辑。</footer>
+</div>
+
+<script>
+const DB = {"ingredients": [{"name": "葱", "cat": "葱姜蒜", "mode": "基础常备", "spec": "", "staple": true}, {"name": "姜", "cat": "葱姜蒜", "mode": "基础常备", "spec": "", "staple": true}, {"name": "蒜", "cat": "葱姜蒜", "mode": "基础常备", "spec": "", "staple": true}, {"name": "盐", "cat": "基础调味", "mode": "基础常备", "spec": "", "staple": true}, {"name": "白糖", "cat": "基础调味", "mode": "基础常备", "spec": "", "staple": true}, {"name": "生抽", "cat": "基础调味", "mode": "基础常备", "spec": "", "staple": true}, {"name": "老抽", "cat": "基础调味", "mode": "基础常备", "spec": "", "staple": true}, {"name": "香醋", "cat": "基础调味", "mode": "基础常备", "spec": "", "staple": true}, {"name": "食用油", "cat": "食用油/猪油", "mode": "基础常备", "spec": "", "staple": true}, {"name": "料油（葱油）", "cat": "食用油/猪油", "mode": "基础常备", "spec": "", "staple": true}, {"name": "淀粉", "cat": "米面/杂粮/淀粉", "mode": "基础常备", "spec": "", "staple": true}, {"name": "料酒", "cat": "基础调味", "mode": "基础常备", "spec": "", "staple": true}, {"name": "低筋面粉", "cat": "米面/杂粮/淀粉", "mode": "基础常备", "spec": "", "staple": true}, {"name": "大米", "cat": "米面/杂粮/淀粉", "mode": "基础常备", "spec": "", "staple": true}, {"name": "意大利面", "cat": "面条/面食", "mode": "基础常备", "spec": "", "staple": true}, {"name": "泡面", "cat": "面条/面食", "mode": "基础常备", "spec": "", "staple": true}, {"name": "挂面", "cat": "面条/面食", "mode": "基础常备", "spec": "", "staple": true}, {"name": "旺旺仙贝", "cat": "零食/糕点", "mode": "即食零食", "spec": "—", "staple": false}, {"name": "三个男人爆辣椒", "cat": "零食/糕点", "mode": "即食零食", "spec": "—", "staple": false}, {"name": "面粉", "cat": "米面/杂粮/淀粉", "mode": "主食/面食", "spec": "1.5公斤", "staple": false}, {"name": "Nishiki 大米", "cat": "米面/杂粮/淀粉", "mode": "主食/面食", "spec": "5公斤", "staple": false}, {"name": "熟花生", "cat": "零食/糕点", "mode": "即食零食", "spec": "约1公斤", "staple": false}, {"name": "芒果酥", "cat": "零食/糕点", "mode": "即食零食", "spec": "—", "staple": false}, {"name": "抹茶长崎蛋糕", "cat": "零食/糕点", "mode": "即食零食", "spec": "—", "staple": false}, {"name": "凤梨酥", "cat": "零食/糕点", "mode": "即食零食", "spec": "—", "staple": false}, {"name": "草莓酥", "cat": "零食/糕点", "mode": "即食零食", "spec": "—", "staple": false}, {"name": "乐事番茄薯片", "cat": "零食/糕点", "mode": "即食零食", "spec": "—", "staple": false}, {"name": "味龙辣条", "cat": "零食/糕点", "mode": "即食零食", "spec": "—", "staple": false}, {"name": "公寓赠送的糖", "cat": "其他", "mode": "烹饪香料/基础调味", "spec": "—", "staple": false}, {"name": "春老会香辣蘸料", "cat": "酱料", "mode": "复合调味酱料", "spec": "—", "staple": false}, {"name": "徐州酱香米芡（待确认）", "cat": "其他", "mode": "主食/面食", "spec": "—", "staple": false}, {"name": "杨国福麻辣烫（调料）", "cat": "调味料/香料", "mode": "复合调味酱料", "spec": "—", "staple": false}, {"name": "爆汁安全带（待确认）", "cat": "其他", "mode": "即食零食", "spec": "—", "staple": false}, {"name": "红油豇豆", "cat": "干货/腌菜/豆制品", "mode": "即食佐餐/腌菜", "spec": "约80克", "staple": false}, {"name": "Singleton 威士忌", "cat": "酒水", "mode": "酒水饮品", "spec": "1升 / 40度", "staple": false}, {"name": "李锦记卤水汁", "cat": "酱料", "mode": "复合调味酱料", "spec": "410毫升", "staple": false}, {"name": "香辣萝卜干", "cat": "干货/腌菜/豆制品", "mode": "即食佐餐/腌菜", "spec": "约80克", "staple": false}, {"name": "雪菜", "cat": "干货/腌菜/豆制品", "mode": "即食佐餐/腌菜", "spec": "168克（其一）", "staple": false}, {"name": "红葱酥", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "250克", "staple": false}, {"name": "酒鬼花生", "cat": "零食/糕点", "mode": "即食零食", "spec": "—", "staple": false}, {"name": "小米椒干辣椒", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "200克", "staple": false}, {"name": "吉祥居下饭菜", "cat": "干货/腌菜/豆制品", "mode": "即食佐餐/腌菜", "spec": "106克", "staple": false}, {"name": "大红八角", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "50克", "staple": false}, {"name": "朝天椒干", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "50克", "staple": false}, {"name": "波波鸡调味料（藤椒味）", "cat": "调味料/香料", "mode": "复合调味酱料", "spec": "320克", "staple": false}, {"name": "蒜头", "cat": "干货/腌菜/豆制品", "mode": "烹饪香料/基础调味", "spec": "160克", "staple": false}, {"name": "食用马铃薯淀粉", "cat": "米面/杂粮/淀粉", "mode": "烹饪香料/基础调味", "spec": "300克", "staple": false}, {"name": "绍兴梅干菜", "cat": "干货/腌菜/豆制品", "mode": "即食佐餐/腌菜", "spec": "150克", "staple": false}, {"name": "糯米粉", "cat": "米面/杂粮/淀粉", "mode": "烘焙/馅料原料", "spec": "150克、400克", "staple": false}, {"name": "孜然芝麻烧烤料", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "40克", "staple": false}, {"name": "陈皮", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "20克", "staple": false}, {"name": "宫保鸡丁调味料", "cat": "调味料/香料", "mode": "复合调味酱料", "spec": "100克", "staple": false}, {"name": "哇沙比（芥末）", "cat": "调味料/香料", "mode": "复合调味酱料", "spec": "43克", "staple": false}, {"name": "花生油", "cat": "食用油/猪油", "mode": "食用油脂", "spec": "600毫升", "staple": false}, {"name": "海天花雕料酒（五年香）", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "450毫升", "staple": false}, {"name": "海天纯酿食醋", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "450毫升", "staple": false}, {"name": "葡萄酒（待确认）", "cat": "酒水", "mode": "酒水饮品", "spec": "375毫升 / 14.5度", "staple": false}, {"name": "昆布（海带）", "cat": "干货/腌菜/豆制品", "mode": "烹饪香料/基础调味", "spec": "113.4克", "staple": false}, {"name": "西班牙火腿（15年）", "cat": "肉制品", "mode": "即食佐餐/腌菜", "spec": "80克", "staple": false}, {"name": "东北玉米淀粉", "cat": "米面/杂粮/淀粉", "mode": "烹饪香料/基础调味", "spec": "150克", "staple": false}, {"name": "榨菜心", "cat": "干货/腌菜/豆制品", "mode": "即食佐餐/腌菜", "spec": "80克", "staple": false}, {"name": "鲜二粮烧烤调料（多包）", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "第1包35克", "staple": false}, {"name": "干烧明虾酱", "cat": "酱料", "mode": "复合调味酱料", "spec": "70克", "staple": false}, {"name": "酸菜鱼烹饪料", "cat": "调味料/香料", "mode": "复合调味酱料", "spec": "300克", "staple": false}, {"name": "生粉", "cat": "米面/杂粮/淀粉", "mode": "烹饪香料/基础调味", "spec": "各450克", "staple": false}, {"name": "辣椒面", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "100克", "staple": false}, {"name": "孜然", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "100克", "staple": false}, {"name": "特级辣椒碎", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "100克", "staple": false}, {"name": "红烧肉调料", "cat": "调味料/香料", "mode": "复合调味酱料", "spec": "—", "staple": false}, {"name": "三杯鸡酱", "cat": "酱料", "mode": "复合调味酱料", "spec": "50克", "staple": false}, {"name": "和风寿喜烧（锅底/酱）", "cat": "调味料/香料", "mode": "复合调味酱料", "spec": "100克", "staple": false}, {"name": "白胡椒粉", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "25克", "staple": false}, {"name": "冰片糖", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "400克", "staple": false}, {"name": "甜酸咕噜酱", "cat": "酱料", "mode": "复合调味酱料", "spec": "80克", "staple": false}, {"name": "水煮鱼调料", "cat": "调味料/香料", "mode": "复合调味酱料", "spec": "200克", "staple": false}, {"name": "糖醋排骨酱", "cat": "酱料", "mode": "复合调味酱料", "spec": "60克", "staple": false}, {"name": "十三香", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "45克", "staple": false}, {"name": "香辣酱", "cat": "酱料", "mode": "复合调味酱料", "spec": "128克", "staple": false}, {"name": "刀削面", "cat": "面条/面食", "mode": "主食/面食", "spec": "400克", "staple": false}, {"name": "Sodali Montiano 葡萄酒", "cat": "酒水", "mode": "酒水饮品", "spec": "750毫升 / 13.5度", "staple": false}, {"name": "照烧汁", "cat": "酱料", "mode": "复合调味酱料", "spec": "200毫升", "staple": false}, {"name": "红杏杂拌面", "cat": "面条/面食", "mode": "主食/面食", "spec": "200克、165克", "staple": false}, {"name": "和平拉面", "cat": "面条/面食", "mode": "主食/面食", "spec": "350克", "staple": false}, {"name": "素面", "cat": "面条/面食", "mode": "主食/面食", "spec": "400克", "staple": false}, {"name": "Tonkatsu 猪排酱", "cat": "酱料", "mode": "复合调味酱料", "spec": "300毫升", "staple": false}, {"name": "九度米醋", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "500毫升", "staple": false}, {"name": "无麸质照烧汁", "cat": "酱料", "mode": "复合调味酱料", "spec": "368克", "staple": false}, {"name": "味淋（味醂）调味料", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "360毫升", "staple": false}, {"name": "东北大拉皮", "cat": "面条/面食", "mode": "主食/面食", "spec": "150克", "staple": false}, {"name": "烤肉蘸酱", "cat": "酱料", "mode": "复合调味酱料", "spec": "1公斤", "staple": false}, {"name": "面条（“一面一斤”待确认）", "cat": "面条/面食", "mode": "主食/面食", "spec": "500克", "staple": false}, {"name": "孜然粉", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "25克", "staple": false}, {"name": "BBQ 烧烤粉", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "约40克", "staple": false}, {"name": "利民甜面酱", "cat": "酱料", "mode": "复合调味酱料", "spec": "260克", "staple": false}, {"name": "黄桃罐头", "cat": "罐头", "mode": "即食佐餐/腌菜", "spec": "256克", "staple": false}, {"name": "粉丝", "cat": "米面/杂粮/淀粉", "mode": "主食/面食", "spec": "180克", "staple": false}, {"name": "红豆沙", "cat": "其他", "mode": "烘焙/馅料原料", "spec": "各500克", "staple": false}, {"name": "烤冷面", "cat": "面条/面食", "mode": "主食/面食", "spec": "450克", "staple": false}, {"name": "酸辣粉", "cat": "面条/面食", "mode": "主食/面食", "spec": "276克", "staple": false}, {"name": "黑米", "cat": "米面/杂粮/淀粉", "mode": "主食/面食", "spec": "454克", "staple": false}, {"name": "小米", "cat": "米面/杂粮/淀粉", "mode": "主食/面食", "spec": "500克", "staple": false}, {"name": "福州香干", "cat": "干货/腌菜/豆制品", "mode": "即食佐餐/腌菜", "spec": "各150克", "staple": false}, {"name": "红油豇豆", "cat": "干货/腌菜/豆制品", "mode": "即食佐餐/腌菜", "spec": "80克", "staple": false}, {"name": "辣椒粉（Hot）", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "约100克", "staple": false}, {"name": "葱香猪油", "cat": "食用油/猪油", "mode": "食用油脂", "spec": "200毫升", "staple": false}, {"name": "猪油", "cat": "食用油/猪油", "mode": "食用油脂", "spec": "150克", "staple": false}, {"name": "白猪油", "cat": "食用油/猪油", "mode": "食用油脂", "spec": "150克", "staple": false}, {"name": "香猪油", "cat": "食用油/猪油", "mode": "食用油脂", "spec": "212毫升", "staple": false}, {"name": "火腿肠", "cat": "肉制品", "mode": "即食佐餐/腌菜", "spec": "—", "staple": false}, {"name": "辣椒碎", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "30克", "staple": false}, {"name": "辣椒粉", "cat": "调味料/香料", "mode": "烹饪香料/基础调味", "spec": "44克", "staple": false}, {"name": "咸蛋黄酱", "cat": "酱料", "mode": "复合调味酱料", "spec": "150克", "staple": false}, {"name": "辣椒油（含辣椒碎）", "cat": "酱料", "mode": "复合调味酱料", "spec": "170克", "staple": false}, {"name": "海天黄豆酱", "cat": "酱料", "mode": "复合调味酱料", "spec": "800克", "staple": false}, {"name": "香港橄榄菜", "cat": "干货/腌菜/豆制品", "mode": "即食佐餐/腌菜", "spec": "450克", "staple": false}], "fresh": ["五花肉", "排骨", "牛腩", "肥牛", "鸡腿肉", "鸡胸肉", "巴沙鱼", "三文鱼", "大虾", "里脊肉", "猪肉末", "牛肉末", "鸡蛋", "豆腐", "南瓜", "茄子", "土豆", "青椒", "黄瓜", "番茄", "洋葱", "四季豆", "青菜", "金针菇", "胡萝卜", "菠萝", "豆芽", "丸子", "面包糠", "牛奶"], "dishes": [{"name": "红烧肉", "tags": ["荤菜"], "pantry": ["红烧肉调料"], "fresh": ["五花肉"], "note": "一包料即可；或用 生抽+老抽+冰糖+八角 自己烧"}, {"name": "梅干菜扣肉", "tags": ["荤菜"], "pantry": ["梅干菜"], "fresh": ["五花肉"], "note": "梅干菜垫底蒸，咸甜下饭"}, {"name": "三杯鸡", "tags": ["荤菜"], "pantry": ["三杯鸡酱"], "fresh": ["鸡腿肉"], "note": "加姜蒜，有九层塔更香"}, {"name": "宫保鸡丁", "tags": ["荤菜", "快手"], "pantry": ["宫保鸡丁调味料"], "fresh": ["鸡腿肉", "黄瓜"], "note": "花生用你库存的酒鬼/熟花生"}, {"name": "照烧鸡腿饭", "tags": ["荤菜", "快手"], "pantry": ["照烧汁"], "fresh": ["鸡腿肉"], "note": "去骨煎香淋汁，盖饭"}, {"name": "照烧三文鱼", "tags": ["荤菜"], "pantry": ["照烧汁"], "fresh": ["三文鱼"], "note": "煎后淋照烧汁收汁"}, {"name": "藤椒口水鸡", "tags": ["凉菜", "荤菜"], "pantry": ["波波鸡"], "fresh": ["鸡胸肉", "黄瓜"], "note": "煮鸡放凉，淋藤椒料"}, {"name": "水煮鱼", "tags": ["荤菜"], "pantry": ["水煮鱼调料"], "fresh": ["巴沙鱼", "豆芽"], "note": "鱼片上浆，垫豆芽"}, {"name": "酸菜鱼", "tags": ["荤菜"], "pantry": ["酸菜鱼烹饪料"], "fresh": ["巴沙鱼"], "note": "料包多自带酸菜"}, {"name": "干烧大虾", "tags": ["荤菜"], "pantry": ["干烧明虾酱"], "fresh": ["大虾"], "note": "葱姜爆香入酱"}, {"name": "咕噜肉", "tags": ["荤菜"], "pantry": ["甜酸咕噜酱"], "fresh": ["里脊肉", "菠萝"], "note": "裹生粉炸后回锅"}, {"name": "糖醋排骨", "tags": ["荤菜"], "pantry": ["糖醋排骨酱"], "fresh": ["排骨"], "note": "炸/煎后裹酱"}, {"name": "寿喜烧", "tags": ["锅物", "荤菜"], "pantry": ["和风寿喜烧"], "fresh": ["肥牛", "豆腐", "金针菇"], "note": "加大葱、白菜更地道"}, {"name": "日式炸猪排", "tags": ["荤菜"], "pantry": ["Tonkatsu", "低筋面粉"], "fresh": ["里脊肉", "鸡蛋", "面包糠"], "note": "配 Tonkatsu 酱与卷心菜丝"}, {"name": "京酱肉丝", "tags": ["荤菜"], "pantry": ["利民甜面酱"], "fresh": ["里脊肉"], "note": "卷葱丝/豆皮"}, {"name": "酱爆茄子", "tags": ["素菜"], "pantry": ["海天黄豆酱"], "fresh": ["茄子"], "note": "茄子过油更软糯"}, {"name": "咸蛋黄焗南瓜", "tags": ["素菜", "快手"], "pantry": ["咸蛋黄酱"], "fresh": ["南瓜"], "note": "南瓜蒸熟裹酱炒"}, {"name": "卤蛋卤味", "tags": ["常备", "荤菜"], "pantry": ["卤水汁"], "fresh": ["鸡蛋"], "note": "也可卤你库存的香干、鸡翅"}, {"name": "麻辣烫/冒菜", "tags": ["锅物"], "pantry": ["杨国福麻辣烫", "粉丝"], "fresh": ["青菜", "丸子"], "note": "汤底一包搞定，丸子蔬菜随意"}, {"name": "橄榄菜炒四季豆", "tags": ["素菜", "快手"], "pantry": ["橄榄菜"], "fresh": ["四季豆"], "note": "也可炒肉末"}, {"name": "榨菜肉丝", "tags": ["荤菜", "快手"], "pantry": ["榨菜"], "fresh": ["里脊肉"], "note": "配粥配面神器"}, {"name": "雪菜肉丝", "tags": ["荤菜", "快手"], "pantry": ["雪菜"], "fresh": ["里脊肉"], "note": "也可做雪菜肉丝面"}, {"name": "番茄炒蛋", "tags": ["素菜", "快手"], "pantry": [], "fresh": ["番茄", "鸡蛋"], "note": "基础调料即可，万能下饭"}, {"name": "蒜蓉青菜", "tags": ["素菜", "快手"], "pantry": [], "fresh": ["青菜"], "note": "蒜+盐+油，清爽"}, {"name": "醋溜土豆丝", "tags": ["素菜", "快手"], "pantry": [], "fresh": ["土豆", "青椒"], "note": "香醋+干辣椒"}, {"name": "麻婆豆腐", "tags": ["荤菜"], "pantry": ["海天黄豆酱", "辣椒油"], "fresh": ["豆腐", "猪肉末"], "note": "无豆瓣用黄豆酱+辣椒油替代"}, {"name": "蚂蚁上树", "tags": ["荤菜"], "pantry": ["粉丝", "海天黄豆酱"], "fresh": ["猪肉末"], "note": "粉丝吸味"}, {"name": "孜然鸡（/羊肉）", "tags": ["荤菜"], "pantry": ["孜然", "辣椒面"], "fresh": ["鸡腿肉", "洋葱"], "note": "孜然+辣椒面爆炒"}, {"name": "葱油拌面", "tags": ["面食", "纯库存", "快手"], "pantry": ["挂面", "料油（葱油）", "红葱酥"], "fresh": [], "note": "葱+酱油+料油/猪油，全靠库存"}, {"name": "阳春面", "tags": ["面食", "纯库存"], "pantry": ["挂面", "猪油"], "fresh": [], "note": "猪油+酱油+葱花一碗"}, {"name": "炸酱面", "tags": ["面食"], "pantry": ["利民甜面酱", "挂面"], "fresh": ["猪肉末", "黄瓜"], "note": "或用红杏杂拌面"}, {"name": "番茄肉酱意面", "tags": ["面食"], "pantry": ["意大利面", "海天黄豆酱"], "fresh": ["番茄", "牛肉末"], "note": "黄豆酱增鲜，或另买番茄膏"}, {"name": "蒜香辣椒意面", "tags": ["面食", "纯库存", "快手"], "pantry": ["意大利面", "辣椒碎"], "fresh": [], "note": "蒜+食用油+辣椒碎，清爽快手"}, {"name": "升级泡面", "tags": ["面食", "快手"], "pantry": ["泡面"], "fresh": ["鸡蛋", "青菜"], "note": "加蛋加菜加库存火腿肠"}, {"name": "红烧牛肉面", "tags": ["面食"], "pantry": ["挂面", "红烧肉调料"], "fresh": ["牛腩", "青菜"], "note": "用红烧料煮牛腩做浇头"}, {"name": "凉拌大拉皮", "tags": ["凉菜", "快手"], "pantry": ["东北大拉皮", "辣椒油"], "fresh": ["黄瓜", "胡萝卜"], "note": "醋+蒜+辣椒油，可加麻酱"}, {"name": "酸辣粉", "tags": ["面食", "纯库存", "快手"], "pantry": ["酸辣粉", "辣椒油"], "fresh": [], "note": "成品冲泡，撒花生香菜"}, {"name": "烤冷面", "tags": ["面食", "快手"], "pantry": ["烤冷面", "利民甜面酱"], "fresh": ["鸡蛋"], "note": "刷酱加蛋加肠"}, {"name": "红豆沙汤圆", "tags": ["甜点", "纯库存"], "pantry": ["糯米粉", "红豆沙"], "fresh": [], "note": "包馅水煮，纯库存"}, {"name": "红豆沙糯米糍", "tags": ["甜点", "纯库存"], "pantry": ["糯米粉", "红豆沙"], "fresh": [], "note": "裹椰蓉更佳"}, {"name": "葱油饼", "tags": ["主食", "纯库存"], "pantry": ["面粉", "料油（葱油）"], "fresh": [], "note": "面粉+葱+盐+油，烙饼"}, {"name": "戚风蛋糕", "tags": ["甜点", "烘焙"], "pantry": ["低筋面粉"], "fresh": ["鸡蛋", "牛奶"], "note": "低筋粉最适合"}, {"name": "杂粮八宝粥", "tags": ["汤粥", "纯库存"], "pantry": ["黑米", "小米", "红豆沙"], "fresh": [], "note": "大米+黑米+小米，红豆沙提甜"}, {"name": "小米南瓜粥", "tags": ["汤粥", "快手"], "pantry": ["小米"], "fresh": ["南瓜"], "note": "养胃暖身"}]};
+const ING = DB.ingredients, FRESH = DB.fresh, DISHES = DB.dishes;
+const off = new Set();      // 标记缺货的库存
+const freshOn = new Set();  // 现有生鲜
+const shop = new Set();     // 购物清单
+let filter = "all", q = "", qi = "";
+
+const norm = s => (s||"").toLowerCase();
+function pantryOk(term){
+  for(const i of ING){ if(off.has(i.name)) continue;
+    const n=i.name; if(n.includes(term)||term.includes(n)) return true; }
+  return false;
+}
+function dishState(d){
+  const missP = d.pantry.filter(t=>!pantryOk(t));
+  const missF = d.fresh.filter(t=>!freshOn.has(t));
+  let st = missP.length ? "lack" : (missF.length ? "buy" : "ready");
+  return {st, missP, missF};
+}
+function usedPantry(d){
+  // 展示这道菜用到的库存特征调料（已拥有的）
+  return d.pantry.filter(t=>pantryOk(t));
+}
+
+function render(){
+  // stats
+  let ready=0; DISHES.forEach(d=>{ if(dishState(d).st==="ready") ready++; });
+  document.getElementById("nIng").textContent = ING.length;
+  document.getElementById("nDish").textContent = DISHES.length;
+  document.getElementById("nReady").textContent = ready;
+  renderPantry(); renderFresh(); renderDishes(); renderSuggest(); renderShop();
+}
+
+function renderPantry(){
+  const box=document.getElementById("pantry"); box.innerHTML="";
+  const cats={};
+  ING.forEach(i=>{ if(qi && !i.name.includes(qi)) return;
+    (cats[i.cat]=cats[i.cat]||[]).push(i); });
+  Object.keys(cats).forEach(c=>{
+    const d=document.createElement("details"); d.open = !!qi;
+    const s=document.createElement("summary"); s.textContent=`${c}（${cats[c].length}）`; d.appendChild(s);
+    const wrap=document.createElement("div"); wrap.className="chips wrap";
+    cats[c].forEach(i=>{
+      const b=document.createElement("button");
+      b.className="ic"+(off.has(i.name)?" off":"")+(i.staple?" stp":"");
+      b.textContent=i.name; b.title=(i.spec||"")+(i.staple?" · 基础常备":"");
+      b.onclick=()=>{ off.has(i.name)?off.delete(i.name):off.add(i.name); render(); };
+      wrap.appendChild(b);
+    });
+    d.appendChild(wrap); box.appendChild(d);
+  });
+}
+function renderFresh(){
+  const box=document.getElementById("freshChips"); box.innerHTML="";
+  FRESH.forEach(f=>{
+    const b=document.createElement("button");
+    b.className="ic fr"+(freshOn.has(f)?" on":"");
+    b.textContent=f;
+    b.onclick=()=>{ freshOn.has(f)?freshOn.delete(f):freshOn.add(f); render(); };
+    box.appendChild(b);
+  });
+}
+const TAGCLR={"纯库存":"g","快手":"b","荤菜":"r","素菜":"gn","面食":"o","甜点":"p","汤粥":"t","锅物":"r","凉菜":"t","烘焙":"p","主食":"o","常备":"gy"};
+function renderDishes(){
+  const box=document.getElementById("dishes"); box.innerHTML="";
+  let shown=0;
+  const order={ready:0,buy:1,lack:2};
+  const list=DISHES.map(d=>({d,...dishState(d)}))
+    .filter(x=> (filter==="all"||x.st===filter) && (!q||x.d.name.includes(q)))
+    .sort((a,b)=>order[a.st]-order[b.st]);
+  list.forEach(({d,st,missP,missF})=>{
+    shown++;
+    const c=document.createElement("div"); c.className="dish "+st;
+    const badge = st==="ready"?'<span class="bd g">🟢 现在能做</span>'
+      : st==="buy"?'<span class="bd o">🟠 只差买主料</span>'
+      : '<span class="bd r">🔴 差调料</span>';
+    const tags=d.tags.map(t=>`<span class="tg ${TAGCLR[t]||'gy'}">${t}</span>`).join("");
+    const used=usedPantry(d);
+    let lines="";
+    if(used.length) lines+=`<div class="ln"><span class="lb">用到库存</span>${used.map(x=>`<i class="ok">${x}</i>`).join("")}</div>`;
+    if(missP.length) lines+=`<div class="ln"><span class="lb">缺调料</span>${missP.map(x=>`<i class="no">${x}</i>`).join("")}</div>`;
+    if(missF.length) lines+=`<div class="ln"><span class="lb">需购买</span>${missF.map(x=>`<i class="buy">${x}</i>`).join("")}</div>`;
+    const need=[...missP,...missF];
+    const btn = need.length?`<button class="add" data-items='${JSON.stringify(need)}'>+ 加入购物清单</button>`:`<span class="freego">↓ 食材齐全</span>`;
+    c.innerHTML=`<div class="dh"><b>${d.name}</b>${badge}</div><div class="tags">${tags}</div>${lines}<div class="nt">${d.note||""}</div><div class="act">${btn}</div>`;
+    box.appendChild(c);
+  });
+  if(!shown) box.innerHTML='<div class="empty">没有符合条件的菜，换个筛选或搜索词试试～</div>';
+  box.querySelectorAll(".add").forEach(b=>b.onclick=()=>{
+    JSON.parse(b.dataset.items).forEach(x=>shop.add(x)); renderShop(); flash(b);
+  });
+}
+function flash(b){ b.textContent="✓ 已加入"; b.classList.add("done"); setTimeout(()=>{b.textContent="+ 加入购物清单";b.classList.remove("done");},900); }
+
+function renderSuggest(){
+  const box=document.getElementById("suggest");
+  const tally={};
+  DISHES.forEach(d=>{ const {st,missF}=dishState(d);
+    if(st==="buy") missF.forEach(f=>{(tally[f]=tally[f]||[]).push(d.name);}); });
+  const top=Object.entries(tally).sort((a,b)=>b[1].length-a[1].length).slice(0,8);
+  if(!top.length){ box.innerHTML='<div class="empty2">勾选生鲜或标记缺货后，这里会给出最划算的采购项。</div>'; return; }
+  box.innerHTML=top.map(([f,ds])=>`<div class="sg"><button class="sgb" data-f="${f}">买 ${f}</button>
+     <span class="sgn">解锁 ${ds.length} 道</span><span class="sgd">${ds.slice(0,4).join("、")}${ds.length>4?"…":""}</span></div>`).join("");
+  box.querySelectorAll(".sgb").forEach(b=>b.onclick=()=>{ shop.add(b.dataset.f); renderShop(); });
+}
+function renderShop(){
+  const P=document.getElementById("shopP"), box=document.getElementById("shop");
+  if(!shop.size){ P.style.display="none"; return; }
+  P.style.display="block";
+  box.innerHTML=[...shop].map(x=>`<span class="si">${x}<b data-x="${x}">×</b></span>`).join("");
+  box.querySelectorAll("b").forEach(b=>b.onclick=()=>{shop.delete(b.dataset.x);renderShop();});
+}
+document.getElementById("copyShop").onclick=()=>{
+  navigator.clipboard&&navigator.clipboard.writeText([...shop].join("\n"));
+  const t=document.getElementById("copyShop"); t.textContent="已复制"; setTimeout(()=>t.textContent="复制",1000);
+};
+document.getElementById("clrShop").onclick=()=>{shop.clear();renderShop();};
+document.getElementById("q").oninput=e=>{q=e.target.value.trim();renderDishes();};
+document.getElementById("qi").oninput=e=>{qi=e.target.value.trim();renderPantry();};
+document.querySelectorAll("#filters .fc").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#filters .fc").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); filter=b.dataset.f; renderDishes();
+});
+render();
+</script>
+</body></html>
